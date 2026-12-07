@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểm Tra Cập Nhật</title>
+</head>
+<body>
+  <p id="status">Đang kiểm tra phiên bản mới...</p>
+  <script>
+    (async () => {
+      const statusEl = document.getElementById("status");
+      try {
+        const res = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+        const data = await res.json();
+        const ua = navigator.userAgent || "";
+        const isIOS = /iPhone|iPad|iPod/i.test(ua);
+        const isAndroid = /Android/i.test(ua);
+
+        if (isIOS && data.ios && data.ios.download_url) {
+          window.location.href = data.ios.download_url;
+          return;
+        }
+        if (isAndroid && data.android && data.android.download_url) {
+          window.location.href = data.android.download_url;
+          return;
+        }
+        window.location.href = "./";
+      } catch (e) {
+        statusEl.textContent = "Không tải được thông tin phiên bản. Đang mở trang tải...";
+        window.location.href = "./";
+      }
+    })();
+  </script>
+</body>
+</html>
