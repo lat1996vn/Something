@@ -3,21 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cài Đặt Ứng Dụng iOS</title>
+  <title>Tải &amp; Cài Đặt Ứng Dụng</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif; max-width: 460px; margin: 64px auto; padding: 0 20px; text-align: center; }
-    .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; background: #007aff; color: #fff; text-decoration: none; font-weight: 600; }
-    .note { margin-top: 24px; font-size: 14px; color: #555; text-align: left; line-height: 1.5; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 480px;
+      margin: 56px auto;
+      padding: 0 20px;
+      text-align: center;
+      color: #1c1c1e;
+    }
+    .box {
+      border: 1px solid #e5e5ea;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .box p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.45;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-ios {
+      background: #007aff;
+    }
+    .btn-android {
+      background: #1e8e3e;
+    }
+    .note {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      text-align: left;
+    }
   </style>
 </head>
 <body>
   <h1>Cài Đặt Ứng Dụng</h1>
-  <p>Mở trang này bằng trình duyệt Safari trên iPhone hoặc iPad rồi bấm nút bên dưới:</p>
-  <a class="btn" href="itms-services://?action=download-manifest&url=https://lat1996vn.github.io/Something/manifest.plist">
-    Cài đặt cho iOS
-  </a>
+  <p>Chọn phiên bản phù hợp với thiết bị của bạn:</p>
+
+  <div class="box">
+    <h2>iOS (iPhone / iPad)</h2>
+    <p>Mở trang này bằng Safari trên thiết bị iOS rồi bấm nút cài đặt bên dưới.</p>
+    <a class="btn btn-ios" href="itms-services://?action=download-manifest&url=https://lat1996vn.github.io/Something/manifest.plist">
+      Cài đặt cho iOS
+    </a>
+  </div>
+
+  <div class="box">
+    <h2>Android (APK)</h2>
+    <p>Tải trực tiếp tệp cài đặt <strong>.apk</strong> mới nhất từ GitHub Releases.</p>
+    <a class="btn btn-android" href="https://github.com/lat1996vn/Something/releases/latest/download/app.apk">
+      Tải bản Android (.APK)
+    </a>
+  </div>
+
   <div class="note">
-    <strong>Sau khi cài xong:</strong> Vào <em>Cài đặt &gt; Cài đặt chung &gt; Quản lý VPN &amp; Thiết bị</em> (hoặc <em>Quản lý thiết bị</em>), chọn hồ sơ doanh nghiệp và bấm <em>Tin cậy</em> trước khi mở app.
+    <strong>Lưu ý cài đặt:</strong><br />
+    - <strong>iOS:</strong> Vào <em>Cài đặt &gt; Cài đặt chung &gt; Quản lý VPN &amp; Thiết bị</em> và bấm <em>Tin cậy</em> chứng chỉ doanh nghiệp.<br />
+    - <strong>Android:</strong> Cho phép trình duyệt cài đặt ứng dụng từ nguồn không xác định nếu được hỏi.
   </div>
 </body>
 </html>
