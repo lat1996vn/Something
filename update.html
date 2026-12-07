@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kiểm Tra Phiên Bản iOS</title>
+  <title>Điều Hướng Cập Nhật</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -13,73 +13,56 @@
       text-align: center;
       color: #1c1c1e;
     }
-    .btn {
+    .links a {
       display: inline-block;
-      margin-top: 16px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      margin: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
       background: #007aff;
       color: #fff;
       text-decoration: none;
       font-weight: 600;
     }
+    .links a.android {
+      background: #1e8e3e;
+    }
   </style>
 </head>
 <body>
-  <h2 id="title">Đang kiểm tra phiên bản iOS...</h2>
+  <h2 id="title">Đang nhận diện thiết bị...</h2>
   <p id="desc">Vui lòng đợi trong giây lát.</p>
-  <a id="manualLink" class="btn" href="./">Mở trang tải iOS</a>
+  <div class="links">
+    <a id="iosLink" href="./update-ios.html">Nhánh iOS</a>
+    <a id="androidLink" class="android" href="./update-android.html">Nhánh Android</a>
+  </div>
 
   <script>
-    (async () => {
-      const titleEl = document.getElementById("title");
-      const descEl = document.getElementById("desc");
-      const manualLinkEl = document.getElementById("manualLink");
+    (() => {
+      const search = window.location.search || "";
+      const iosTarget = `./update-ios.html${search}`;
+      const androidTarget = `./update-android.html${search}`;
 
-      const params = new URLSearchParams(window.location.search);
-      const currentCodeParam = params.get("v");
-      const currentCode = currentCodeParam !== null ? Number(currentCodeParam) : null;
+      document.getElementById("iosLink").href = iosTarget;
+      document.getElementById("androidLink").href = androidTarget;
 
-      const defaultDownloadPage = "./"; // Trang tải iOS chính (https://lat1996vn.github.io/Something/)
-      manualLinkEl.href = defaultDownloadPage;
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
 
-      try {
-        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-
-        const data = await res.json();
-        const iosInfo = data.ios || {};
-        const latestCode = Number(iosInfo.version_code || 0);
-        const latestVersion = iosInfo.latest_version || "";
-        // Trên iOS ưu tiên mở trang tải iOS (web_url hoặc ./); nếu muốn mở thẳng manifest thì đổi thành iosInfo.download_url
-        const iosDownloadPage = iosInfo.web_url || defaultDownloadPage;
-        manualLinkEl.href = iosDownloadPage;
-
-        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-
-        if (currentCode !== null && !Number.isNaN(currentCode) && latestCode <= currentCode) {
-          titleEl.textContent = "Bạn đang dùng phiên bản mới nhất";
-          descEl.textContent = latestVersion
-            ? `Phiên bản hiện tại đã là mới nhất (${latestVersion}).`
-            : "Ứng dụng của bạn không cần cập nhật thêm.";
-          return;
-        }
-
-        if (isIOS) {
-          titleEl.textContent = latestVersion
-            ? `Có phiên bản iOS mới (${latestVersion})`
-            : "Đang mở trang tải iOS...";
-          descEl.textContent = "Đang chuyển đến trang tải ứng dụng cho iOS...";
-          window.location.replace(iosDownloadPage);
-        } else {
-          titleEl.textContent = "Trang kiểm tra dành cho iOS";
-          descEl.textContent = "Mở liên kết này trên iPhone hoặc iPad để đi tới trang tải iOS.";
-        }
-      } catch (err) {
-        titleEl.textContent = "Không tải được dữ liệu phiên bản";
-        descEl.textContent = "Đang chuyển đến trang tải iOS...";
-        window.location.replace(defaultDownloadPage);
+      if (isIOS) {
+        document.getElementById("title").textContent = "Đang chuyển sang nhánh cập nhật iOS...";
+        window.location.replace(iosTarget);
+        return;
       }
+
+      if (isAndroid) {
+        document.getElementById("title").textContent = "Đang chuyển sang nhánh cập nhật Android...";
+        window.location.replace(androidTarget);
+        return;
+      }
+
+      document.getElementById("title").textContent = "Chọn nhánh cập nhật";
+      document.getElementById("desc").textContent = "Không nhận diện được thiết bị di động. Hãy chọn nhánh tương ứng:";
     })();
   </script>
 </body>
