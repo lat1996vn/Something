@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cập Nhật Ứng Dụng iOS</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 460px;
+      margin: 64px auto;
+      padding: 0 20px;
+      text-align: center;
+      color: #1c1c1e;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: #007aff;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title">Đang kiểm tra bản cập nhật iOS...</h2>
+  <p id="desc">Vui lòng đợi trong giây lát.</p>
+  <a id="actionBtn" class="btn" href="./">Mở trang tải iOS</a>
+
+  <script>
+    (async () => {
+      const titleEl = document.getElementById("title");
+      const descEl = document.getElementById("desc");
+      const btnEl = document.getElementById("actionBtn");
+
+      const params = new URLSearchParams(window.location.search);
+      const vParam = params.get("v");
+      const currentCode = vParam !== null ? Number(vParam) : null;
+
+      const iosPageUrl = "./";
+      btnEl.href = iosPageUrl;
+
+      try {
+        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+
+        const data = await res.json();
+        const ios = data.ios || {};
+        const latestCode = Number(ios.version_code || 0);
+        const latestVersion = ios.latest_version || "";
+        const targetUrl = ios.web_url || iosPageUrl;
+
+        btnEl.href = targetUrl;
+
+        if (currentCode !== null && !Number.isNaN(currentCode) && latestCode <= currentCode) {
+          titleEl.textContent = "iOS đang ở phiên bản mới nhất";
+          descEl.textContent = latestVersion
+            ? `Phiên bản hiện tại đã là mới nhất (${latestVersion}).`
+            : "Không có bản cập nhật iOS mới.";
+          return;
+        }
+
+        titleEl.textContent = latestVersion
+          ? `Có bản iOS mới (${latestVersion})`
+          : "Đang mở trang tải iOS...";
+        descEl.textContent = "Đang chuyển đến trang tải ứng dụng cho iOS...";
+        window.location.replace(targetUrl);
+      } catch (e) {
+        titleEl.textContent = "Không tải được dữ liệu phiên bản";
+        descEl.textContent = "Đang chuyển đến trang tải iOS...";
+        window.location.replace(iosPageUrl);
+      }
+    })();
+  </script>
+</body>
+</html>
