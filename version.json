@@ -1,0 +1,16 @@
+{
+  "ios": {
+    "latest_version": "1.0.1",
+    "version_code": 2,
+    "force_update": false,
+    "download_url": "itms-services://?action=download-manifest&url=https://lat1996vn.github.io/Something/manifest.plist",
+    "web_url": "https://lat1996vn.github.io/Something/"
+  },
+  "android": {
+    "latest_version": "1.0.1",
+    "version_code": 2,
+    "force_update": false,
+    "download_url": "https://github.com/lat1996vn/Something/releases/download/v1.0.1/app-release.apk",
+    "web_url": "https://lat1996vn.github.io/Something/"
+  }
+}
